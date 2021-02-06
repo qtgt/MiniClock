@@ -751,6 +751,9 @@
         document.addEventListener("keydown", function (e) {
             var overlay = document.getElementById("modal-overlay");
             if (overlay.style.display !== "flex") return;
+            // 光标在年、月输入框里的时候，方向键是拿来移光标的，别拿去翻月
+            var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+            if (tag === "INPUT" || tag === "TEXTAREA") return;
             if (e.key === "Escape") {
                 closeCalendar();
             } else if (e.key === "ArrowLeft") {
